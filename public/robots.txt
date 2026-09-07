@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://zurmely.com/sitemap-index.xml
