@@ -2,10 +2,356 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gabriel Zurmely</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Gabriel Zurmely — designer based in Belo Horizonte, Brazil. Education, experience and selected work." />
+    <title>Gabriel Zurmely — Designer</title>
+    <style>
+      /* ---------- Tokens ---------- */
+      :root {
+        --bg: #f4f1ea;
+        --bg-elev: #fbf9f4;
+        --ink: #17150f;
+        --ink-2: #4d4940;
+        --ink-3: #7d786c;
+        --line: #d9d3c5;
+        --accent: #c2410c;
+        --accent-ink: #ffffff;
+        --accent-soft: #fbe7dc;
+        --focus: #1d4ed8;
+        --shadow: 0 1px 2px rgb(23 21 15 / 0.06), 0 12px 32px -16px rgb(23 21 15 / 0.25);
+        --radius: 18px;
+        --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+        --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        --max: 72rem;
+        --gutter: clamp(1.25rem, 5vw, 3.5rem);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f0e0c;
+          --bg-elev: #171612;
+          --ink: #f1ede4;
+          --ink-2: #b9b3a6;
+          --ink-3: #85806f;
+          --line: #2b2923;
+          --accent: #fb923c;
+          --accent-ink: #1a0b02;
+          --accent-soft: #2a1a0f;
+          --focus: #93c5fd;
+          --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -18px rgb(0 0 0 / 0.7);
+        }
+      }
+
+      /* ---------- Base ---------- */
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+        line-height: 1.6;
+        color: var(--ink);
+        background: var(--bg);
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Subtle grid paper texture */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, var(--line) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+        background-size: 3rem 3rem;
+        opacity: 0.35;
+        mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+        -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+      }
+      a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+      a:hover { color: var(--accent); }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+      p { margin: 0; }
+      ul { margin: 0; padding: 0; list-style: none; }
+      h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.1; text-wrap: balance; }
+
+      .skip-link {
+        position: absolute; left: 1rem; top: -100%;
+        padding: 0.75rem 1rem; background: var(--ink); color: var(--bg);
+        border-radius: 8px; z-index: 100; font-weight: 600;
+      }
+      .skip-link:focus { top: 1rem; }
+
+      .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+
+      /* ---------- Header ---------- */
+      .site-header {
+        position: sticky; top: 0; z-index: 20;
+        backdrop-filter: saturate(1.4) blur(12px);
+        -webkit-backdrop-filter: saturate(1.4) blur(12px);
+        background: color-mix(in srgb, var(--bg) 78%, transparent);
+        border-bottom: 1px solid var(--line);
+        padding-top: env(safe-area-inset-top);
+      }
+      .site-header .wrap {
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        min-height: 3.5rem;
+      }
+      .brand { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; }
+      .brand .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+      .nav ul { display: flex; gap: 0.25rem; }
+      .nav a {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem;
+        border-radius: 999px; text-decoration: none; font-size: 0.9375rem; color: var(--ink-2);
+      }
+      .nav a:hover { background: var(--accent-soft); color: var(--ink); }
+      @media (max-width: 40em) { .nav { display: none; } }
+
+      /* ---------- Hero ---------- */
+      .hero { padding-block: clamp(3.5rem, 10vw, 8rem) clamp(2.5rem, 6vw, 5rem); }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--ink-2); margin-bottom: 1.5rem;
+      }
+      .eyebrow::before { content: ""; width: 2.5rem; height: 1px; background: var(--accent); }
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.75rem, 2rem + 6.5vw, 7rem);
+        letter-spacing: -0.02em;
+        max-width: 14ch;
+      }
+      .hero h1 em { font-style: italic; color: var(--accent); }
+      .lede {
+        margin-top: clamp(1.25rem, 3vw, 2rem);
+        max-width: 42rem; font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+        line-height: 1.55; color: var(--ink-2);
+      }
+      .facts {
+        margin-top: clamp(1.75rem, 4vw, 2.75rem);
+        display: flex; flex-wrap: wrap; gap: 0.5rem;
+      }
+      .facts li {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--bg-elev); font-size: 0.9375rem; color: var(--ink-2);
+      }
+      .facts li strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Sections ---------- */
+      .section { padding-block: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid var(--line); }
+      .section-head {
+        display: grid; gap: 0.5rem; margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+      }
+      .section-head h2 {
+        font-family: var(--font-display); font-size: clamp(1.875rem, 1.5rem + 2vw, 3rem); letter-spacing: -0.01em;
+      }
+      .section-head .index { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-3); letter-spacing: 0.08em; }
+      @media (min-width: 48em) {
+        .section-head { grid-template-columns: 6rem 1fr; align-items: baseline; }
+      }
+
+      /* Education */
+      .edu {
+        display: grid; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem);
+        background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+      }
+      .edu h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-family: var(--font-display); }
+      .edu p { color: var(--ink-2); }
+      @media (min-width: 48em) { .edu { grid-template-columns: 1fr auto; align-items: center; } }
+
+      /* Timeline */
+      .timeline { position: relative; display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
+      .timeline::before {
+        content: ""; position: absolute; left: 0.5rem; top: 0.75rem; bottom: 0.75rem; width: 1px;
+        background: linear-gradient(to bottom, var(--accent), var(--line) 30%, var(--line) 70%, transparent);
+      }
+      .role { position: relative; padding-left: 2.25rem; display: grid; gap: 0.75rem; }
+      .role::before {
+        content: ""; position: absolute; left: 0.5rem; top: 0.6rem; width: 0.65rem; height: 0.65rem;
+        transform: translateX(-50%); border-radius: 50%; background: var(--bg); border: 2px solid var(--ink-3);
+      }
+      .role.current::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+      .role-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; }
+      .role h3 { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; }
+      .role h3 small { font-weight: 400; color: var(--ink-2); font-size: 0.9em; }
+      .dates { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-3); white-space: nowrap; }
+      .role.current .dates { color: var(--accent); }
+      .role ul { display: grid; gap: 0.4rem; color: var(--ink-2); }
+      .role li { position: relative; padding-left: 1.1rem; }
+      .role li::before { content: "—"; position: absolute; left: 0; color: var(--ink-3); }
+      @media (min-width: 48em) {
+        .timeline::before { left: 9.5rem; }
+        .role { grid-template-columns: 8rem 1fr; column-gap: 3rem; padding-left: 0; }
+        .role::before { left: 9.5rem; top: 0.55rem; }
+        .role .dates { grid-column: 1; grid-row: 1 / span 2; padding-top: 0.15rem; white-space: normal; }
+        .role .role-head, .role ul { grid-column: 2; }
+      }
+
+      /* Work */
+      .work { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+      .card {
+        position: relative; display: flex; flex-direction: column; gap: 0.75rem;
+        padding: clamp(1.25rem, 3vw, 1.75rem); min-height: 100%;
+        background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius);
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      }
+      .card:hover, .card:focus-within { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+      .card .num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-3); letter-spacing: 0.08em; }
+      .card h3 { font-family: var(--font-display); font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem); letter-spacing: -0.01em; }
+      .card .tag { color: var(--ink-3); font-size: 0.9375rem; }
+      .card p { color: var(--ink-2); flex: 1; }
+      .card .cta {
+        display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start;
+        min-height: 44px; padding: 0 1rem; margin-top: 0.25rem;
+        background: var(--ink); color: var(--bg); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.9375rem;
+      }
+      .card .cta:hover { background: var(--accent); color: var(--accent-ink); }
+      .card .cta svg { width: 1em; height: 1em; transition: transform 180ms ease; }
+      .card .cta:hover svg { transform: translate(2px, -2px); }
+      /* Stretch the whole card as the tap target on touch devices while keeping the visible link accessible */
+      .card .cta::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--line); padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom));
+        color: var(--ink-3); font-size: 0.9375rem;
+      }
+      .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+      .site-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+
+      /* Entrance animation */
+      @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      .hero > * { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; }
+      .hero > :nth-child(2) { animation-delay: 80ms; }
+      .hero > :nth-child(3) { animation-delay: 160ms; }
+      .hero > :nth-child(4) { animation-delay: 240ms; }
+
+      .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    </style>
   </head>
   <body>
-    Gabriel Zurmely
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <main id="main" tabindex="-1">
+      <section class="hero wrap" id="top" aria-labelledby="name">
+        <h1 id="name">Gabriel <em>Zurmely</em></h1>
+        <p class="lede">Designer, 23 years old. Belo Horizonte, Brazil.</p>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="education-title">Education</h2>
+          </div>
+          <article class="edu">
+            <div>
+              <h3>Bachelor of Arts in Design</h3>
+              <p><a href="https://www.ufmg.br/">Universidade Federal de Minas Gerais</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="experience-title">Experience</h2>
+          </div>
+          <ol class="timeline">
+            <li class="role current">
+              <p class="dates">August 2025 — Present</p>
+              <div class="role-head">
+                <h3>Designer, <a href="https://www.inter.co/">Inter&amp;Co</a> <small>(formerly Banco Inter)</small></h3>
+              </div>
+              <ul>
+                <li>Designed a new Login flow;</li>
+                <li>Worked to improve the password recovery process;</li>
+                <li>Created an in-person customer support @ Inter's HQ;</li>
+                <li>AI internal tooling: systems, workflows, plugins, etc.</li>
+              </ul>
+            </li>
+            <li class="role">
+              <p class="dates">April 2024 — August 2025</p>
+              <div class="role-head">
+                <h3>Design Intern, <a href="https://www.inter.co/">Inter&amp;Co</a> <small>(formerly Banco Inter)</small></h3>
+              </div>
+              <ul>
+                <li>Designed a new homepage and components for the app;</li>
+                <li>Helped create gamified journeys;</li>
+                <li>Designed features for Inter's loyalty program;</li>
+                <li>Worked on new social features.</li>
+              </ul>
+            </li>
+            <li class="role">
+              <p class="dates">October 2021 — April 2024</p>
+              <div class="role-head">
+                <h3>Designer, Freelance</h3>
+              </div>
+              <ul>
+                <li>Designed and developed websites, mobile apps, and digital products for clients;</li>
+                <li>Svelte, Vue, React;</li>
+                <li>WordPress, Discourse, XenForo, Invision Power Board, Shopify.</li>
+              </ul>
+            </li>
+            <li class="role">
+              <p class="dates">October 2021 — November 2024</p>
+              <div class="role-head">
+                <h3>Entrepreneur, Gaming</h3>
+              </div>
+              <ul>
+                <li>Started a gaming community that grew to 4000+ members;</li>
+                <li>Turned it into a profitable business, selling products to the community;</li>
+                <li>ARR of R$ 240.000,00+.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="work-title">Work</h2>
+          </div>
+          <ul class="work">
+            <li class="card">
+              <h3>Canvas Design</h3>
+              <p class="tag">Build standalone visual pages that can be easily shared</p>
+              <p>AI Skill that helps non-experts create visual representations of their ideas, cheap and quickly.</p>
+              <a class="cta" href="https://canvas.zurmely.com/">Install the skill<span class="visually-hidden">: Canvas Design</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            </li>
+            <li class="card">
+              <h3>Zinc</h3>
+              <p class="tag">Save text for later</p>
+              <p>Double tap shift and capture rich content from anywhere. Save it for later as an easy-to-use markdown file.</p>
+              <a class="cta" href="https://github.com/Zurmely/zinc">Check the source<span class="visually-hidden">: Zinc</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            </li>
+            <li class="card">
+              <h3>Design Ethics</h3>
+              <p class="tag">Exploring deceptive patterns in betting/casino websites</p>
+              <p>Website developed and designed for my bachelor's thesis, rated 100 by the jury.</p>
+              <a class="cta" href="https://tcc.zurmely.com/">Read the work<span class="visually-hidden">: Design Ethics</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            </li>
+            <li class="card">
+              <h3>Z-UI</h3>
+              <p class="tag">A semantic design system for accessible interfaces</p>
+              <p>Foundations, components, elements and patterns for accessible interfaces. Everything comes with ready to use AI documentation.</p>
+              <a class="cta" href="https://ui.zurmely.com/">Start using it<span class="visually-hidden">: Z-UI</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
   </body>
 </html>
