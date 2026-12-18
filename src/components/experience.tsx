@@ -43,13 +43,13 @@ export function Experience() {
             <li
               key={`${role.role}-${role.dates}`}
               className={cn(
-                "relative grid gap-3 pb-10 last:pb-0 sm:grid-cols-[12.5rem_1fr] sm:gap-x-10",
+                "relative grid gap-3 pb-10 last:pb-0 sm:grid-cols-[15rem_1fr] sm:gap-x-10",
                 "pl-7 sm:pl-0",
               )}
             >
               <span
                 className={cn(
-                  "absolute top-1.5 left-0 size-2.5 rounded-full border-2 sm:left-[12.5rem] sm:-translate-x-1/2",
+                  "absolute top-1.5 left-0 size-2.5 rounded-full border-2 sm:left-[15rem] sm:-translate-x-1/2",
                   role.current
                     ? "status-dot status-dot-live border-primary bg-primary"
                     : "border-muted-foreground/40 bg-background",
@@ -58,14 +58,14 @@ export function Experience() {
               />
               {index < experience.length - 1 ? (
                 <span
-                  className="absolute top-5 bottom-0 left-[4.5px] w-px bg-border sm:left-[12.5rem] sm:-translate-x-1/2"
+                  className="absolute top-5 bottom-0 left-[4.5px] w-px bg-border sm:left-[15rem] sm:-translate-x-1/2"
                   aria-hidden="true"
                 />
               ) : null}
 
               <p
                 className={cn(
-                  "font-mono text-xs tracking-tight text-muted-foreground tabular-nums sm:pt-0.5",
+                  "pr-4 font-mono text-xs tracking-tight text-muted-foreground tabular-nums sm:pt-0.5 sm:pr-5",
                   role.current && "text-primary",
                 )}
               >
@@ -93,14 +93,14 @@ export function Experience() {
                 </h3>
                 <ul className="mt-3 space-y-1.5 text-[0.9375rem] text-muted-foreground">
                   {role.bullets.map((bullet) => (
-                    <li key={bullet} className="relative pl-4">
+                    <li key={bullet} className="flex gap-2">
                       <span
-                        className="absolute left-0 text-muted-foreground/60"
+                        className="shrink-0 text-muted-foreground/60"
                         aria-hidden="true"
                       >
                         —
                       </span>
-                      {highlightMetrics(bullet)}
+                      <span className="min-w-0">{highlightMetrics(bullet)}</span>
                     </li>
                   ))}
                 </ul>
