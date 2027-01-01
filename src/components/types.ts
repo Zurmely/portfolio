@@ -12,7 +12,9 @@ export type ExperienceView = {
   order: number;
   summary: string;
   cardSummary: string;
+  period: string;
   brandColor: string;
+  brandActiveColor: string;
 };
 
 export type ProjectView = {

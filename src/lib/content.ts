@@ -16,6 +16,7 @@ export async function getExperiences() {
     .map((entry) => ({
       id: entry.id as ExperienceId,
       ...entry.data,
+      brandActiveColor: entry.data.brandActiveColor ?? entry.data.brandColor,
     }))
     .sort((a, b) => a.order - b.order);
 }

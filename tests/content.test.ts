@@ -44,6 +44,7 @@ describe("experiences", () => {
       const parsed = experienceSchema.parse(data);
       expect(experienceIds).toContain(path.basename(file, ".md"));
       expect(parsed.brandColor).toMatch(/^#[0-9A-Fa-f]{6}$/);
+      expect(parsed.period.length).toBeGreaterThan(1);
       expect(parsed.cardSummary.length).toBeGreaterThan(8);
     }
   });

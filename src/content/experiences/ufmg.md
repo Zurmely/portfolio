@@ -8,5 +8,6 @@ current: false
 order: 3
 summary: Design education at Universidade Federal de Minas Gerais. Bachelor's thesis on deceptive patterns in betting and casino websites.
 cardSummary: BA in Design & ethics thesis
+period: Degree
 brandColor: "#B91C1C"
 ---

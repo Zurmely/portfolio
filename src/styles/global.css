@@ -25,6 +25,7 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
+  --canvas: #f3f3f5;
 }
 
 .dark {
@@ -46,6 +47,7 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+  --canvas: #09090b;
 }
 
 @theme inline {
@@ -67,6 +69,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-canvas: var(--canvas);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -94,85 +97,89 @@
     outline-offset: 3px;
   }
 
-  .experience-box {
-    --brand: var(--foreground);
-    cursor: pointer;
+  .icon-circle {
+    display: inline-flex;
+    width: 2.15rem;
+    height: 2.15rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--foreground);
     transition:
-      background-color 200ms ease,
-      border-color 200ms ease,
-      box-shadow 200ms ease,
-      color 200ms ease;
+      background-color 160ms ease,
+      border-color 160ms ease;
   }
 
-  .experience-box-card {
-    display: grid;
+  .icon-circle:hover,
+  .icon-circle:focus-visible {
+    background: var(--muted);
+  }
+
+  .experience-list > li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .experience-list > li:has([aria-current="true"]),
+  .experience-list > li:has([aria-current="true"]) + li {
+    border-top-color: transparent;
+  }
+
+  .experience-row {
+    --brand: var(--foreground);
+    --brand-active: var(--foreground);
+    cursor: pointer;
+    color: var(--foreground);
+    background: transparent;
+    border: 0;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-radius 180ms ease;
+  }
+
+  .experience-row-card {
+    display: flex;
     width: 100%;
-    grid-template-columns: 2rem 1fr;
-    align-items: start;
-    gap: 0.65rem;
-    border-radius: calc(var(--radius) - 2px);
-    padding: 0.55rem 0.6rem;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.55rem;
     text-align: left;
+    border-radius: 0.9rem;
   }
 
-  .experience-box-chip {
+  .experience-row-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    border-radius: calc(var(--radius) - 2px);
-    padding: 0.35rem 0.6rem 0.35rem 0.35rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem 0.3rem 0.3rem;
   }
 
-  .experience-box-mark {
-    display: inline-flex;
-    width: 2rem;
-    height: 2rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.45rem;
-    background: var(--muted);
-    color: var(--foreground);
-    transition:
-      background-color 200ms ease,
-      color 200ms ease;
+  .experience-row-period,
+  .experience-row-summary {
+    color: var(--muted-foreground);
   }
 
-  .experience-box-chip .experience-box-mark {
-    width: 1.4rem;
-    height: 1.4rem;
-    border-radius: 0.35rem;
+  .experience-row:hover,
+  .experience-row:focus-visible {
+    background: color-mix(in srgb, var(--brand) 9%, transparent);
   }
 
-  .experience-box:hover,
-  .experience-box:focus-visible {
-    border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
-    background: color-mix(in srgb, var(--brand) 10%, var(--card));
-  }
-
-  .experience-box[aria-current="true"] {
-    border-color: color-mix(in srgb, var(--brand) 72%, var(--border));
-    background: color-mix(in srgb, var(--brand) 16%, var(--card));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 28%, transparent);
-  }
-
-  .experience-box:hover .experience-box-mark,
-  .experience-box:focus-visible .experience-box-mark,
-  .experience-box[aria-current="true"] .experience-box-mark {
-    background: var(--brand);
+  .experience-row[aria-current="true"] {
+    background: var(--brand-active);
     color: #fff;
   }
 
-  .dark .experience-box:hover,
-  .dark .experience-box:focus-visible {
-    background: color-mix(in srgb, var(--brand) 18%, var(--card));
+  .experience-row[aria-current="true"] .experience-row-period,
+  .experience-row[aria-current="true"] .experience-row-summary {
+    color: rgb(255 255 255 / 0.82);
   }
 
-  .dark .experience-box[aria-current="true"] {
-    background: color-mix(in srgb, var(--brand) 24%, var(--card));
+  .dark .experience-row:hover,
+  .dark .experience-row:focus-visible {
+    background: color-mix(in srgb, var(--brand) 16%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {

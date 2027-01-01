@@ -27,7 +27,7 @@ Edit `src/content/site.json` for name, bio, GitHub, LinkedIn, and email.
 ### New experience
 
 1. Add `src/content/experiences/<id>.md` (ids in use: `inter`, `freelance`, `ufmg`, `gaming`). The filename is the id used in hashes and project `experience` fields.
-2. Frontmatter: `company`, `role`, `roleProgression`, `dates`, `current`, `order`, `summary`, `cardSummary` (short left-rail copy), `brandColor` (hex, used on hover/active), optional `companyHref` / `note`. Built-in logo marks exist for `inter`, `freelance`, `ufmg`, and `gaming`; any other id uses a letter monogram.
+2. Frontmatter: `company`, `role`, `roleProgression`, `dates`, `period` (compact year on the rail), `current`, `order`, `summary`, `cardSummary`, `brandColor` (logo fill), optional `brandActiveColor` (solid active pill; defaults to `brandColor`), optional `companyHref` / `note`. Built-in logo marks exist for `inter`, `freelance`, `ufmg`, and `gaming`; any other id uses a letter monogram.
 3. Add the id to `experienceIds` in `src/lib/schemas.ts`.
 4. Drop at least one project that sets `experience: <id>`.
 
@@ -54,8 +54,8 @@ The route `/work/<slug>/` is generated from the filename. The homepage card appe
 
 ## Layout
 
-- Desktop (≥1024px): sticky left rail (~28%) with profile, theme toggle, links, and stacked experience cards (neutral at rest; brand color on hover/active). Right column is a continuous project stream (`#inter`, `#freelance`, `#ufmg`, `#gaming`) with scroll-spy.
-- Smaller screens: profile header, sticky chips with the same marks and brand accent, same stream.
+- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; full-color company icons; hairline rows that become a solid brand pill when active. Right column is a soft canvas of elevated `rounded-3xl` experience containers with a bento project grid.
+- Smaller screens: left-aligned profile, circular social icons, sticky chips, same containers.
 - Project pages have no sidebar — back link returns to `/#<experience>`.
 
 ## Deploy

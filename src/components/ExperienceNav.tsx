@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { ExperienceMark } from "@/components/ExperienceMarks";
+import { ExperienceLogo } from "@/components/ExperienceLogo";
 import type { ExperienceView } from "@/components/types";
 import type { ExperienceId } from "@/lib/schemas";
 
@@ -30,12 +30,15 @@ export function ExperienceNav({
               data-experience-nav={experience.id}
               onClick={() => onSelect(experience.id)}
               aria-current={active ? "true" : undefined}
-              style={{ "--brand": experience.brandColor } as CSSProperties}
-              className="experience-box experience-box-chip"
+              style={
+                {
+                  "--brand": experience.brandColor,
+                  "--brand-active": experience.brandActiveColor,
+                } as CSSProperties
+              }
+              className="experience-row experience-row-chip"
             >
-              <span className="experience-box-mark">
-                <ExperienceMark id={experience.id} className="size-3.5" />
-              </span>
+              <ExperienceLogo id={experience.id} color={experience.brandColor} size={22} />
               <span className="whitespace-nowrap text-sm font-medium">{experience.company}</span>
             </button>
           );
@@ -46,7 +49,7 @@ export function ExperienceNav({
 
   return (
     <nav aria-label="Experiences">
-      <ol className="space-y-2">
+      <ol className="experience-list">
         {experiences.map((experience) => {
           const active = experience.id === activeId;
           return (
@@ -56,23 +59,25 @@ export function ExperienceNav({
                 data-experience-nav={experience.id}
                 onClick={() => onSelect(experience.id)}
                 aria-current={active ? "true" : undefined}
-                style={{ "--brand": experience.brandColor } as CSSProperties}
-                className="experience-box experience-box-card"
+                style={
+                  {
+                    "--brand": experience.brandColor,
+                    "--brand-active": experience.brandActiveColor,
+                  } as CSSProperties
+                }
+                className="experience-row experience-row-card"
               >
-                <span className="experience-box-mark">
-                  <ExperienceMark id={experience.id} className="size-4" />
-                </span>
-                <span className="min-w-0 text-left">
+                <ExperienceLogo id={experience.id} color={experience.brandColor} size={38} />
+                <span className="min-w-0 flex-1 text-left">
                   <span className="flex items-baseline justify-between gap-2">
-                    <span className="truncate text-sm font-medium text-foreground">{experience.company}</span>
-                    <span className="shrink-0 font-mono text-[10px] tracking-tight text-muted-foreground">
-                      {experience.dates}
+                    <span className="truncate text-[15px] font-semibold tracking-tight">
+                      {experience.company}
+                    </span>
+                    <span className="experience-row-period shrink-0 text-[12px]">
+                      {experience.period}
                     </span>
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
-                    {experience.role}
-                  </span>
-                  <span className="mt-1 block text-xs leading-snug text-foreground/80">
+                  <span className="experience-row-summary mt-0.5 block text-[13px] leading-snug">
                     {experience.cardSummary}
                   </span>
                 </span>

@@ -9,5 +9,7 @@ current: true
 order: 1
 summary: Product design at Inter&Co, from internship through a full-time designer role. Login and recovery, homepage and loyalty, in-person support at HQ, and internal AI tooling.
 cardSummary: Login, AI tooling & homepage design
+period: 2024–Now
 brandColor: "#FF7A00"
+brandActiveColor: "#EA580C"
 ---

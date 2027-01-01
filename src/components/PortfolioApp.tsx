@@ -2,12 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Mail } from "lucide-react";
 
 import { GitHubMark, LinkedInMark } from "@/components/BrandIcons";
-
 import { ExperienceNav } from "@/components/ExperienceNav";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type { PortfolioData } from "@/components/types";
-import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { prefersReducedMotion } from "@/lib/utils";
 import type { ExperienceId } from "@/lib/schemas";
@@ -56,27 +54,24 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
     setHash(current);
   }, [ids]);
 
-  const select = useCallback(
-    (id: ExperienceId) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      programmatic.current = true;
-      setActiveId(id);
-      setHash(id);
-      el.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "start",
-      });
-      if (programTimer.current) window.clearTimeout(programTimer.current);
-      const done = () => {
-        programmatic.current = false;
-        window.removeEventListener("scrollend", done);
-      };
-      window.addEventListener("scrollend", done, { once: true });
-      programTimer.current = window.setTimeout(done, prefersReducedMotion() ? 80 : 900);
-    },
-    [],
-  );
+  const select = useCallback((id: ExperienceId) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    programmatic.current = true;
+    setActiveId(id);
+    setHash(id);
+    el.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+    if (programTimer.current) window.clearTimeout(programTimer.current);
+    const done = () => {
+      programmatic.current = false;
+      window.removeEventListener("scrollend", done);
+    };
+    window.addEventListener("scrollend", done, { once: true });
+    programTimer.current = window.setTimeout(done, prefersReducedMotion() ? 80 : 900);
+  }, []);
 
   useEffect(() => {
     const hashed = readHash(ids);
@@ -97,7 +92,6 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
       window.removeEventListener("resize", syncFromScroll);
       if (programTimer.current) window.clearTimeout(programTimer.current);
     };
-    // Mount-only: hash restore and scroll listeners.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -115,35 +109,31 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
       >
         Skip to work
       </a>
-      <div className="lg:grid lg:grid-cols-[minmax(280px,28%)_1fr] lg:items-start">
-        <aside className="border-b border-border lg:sticky lg:top-0 lg:h-dvh lg:max-w-[380px] lg:overflow-y-auto lg:border-r lg:border-b-0">
-          <div className="flex h-full flex-col gap-5 px-5 py-5 sm:px-6 lg:px-6 lg:py-6">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
-                  {site.role}
-                </p>
-                <h1 className="mt-1.5 text-2xl font-medium tracking-tight">{site.name}</h1>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  {site.bio}
-                </p>
-              </div>
-              <ThemeToggle />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {socials.map((social) => (
-                <Tooltip key={social.label}>
-                  <TooltipTrigger asChild>
-                    <Button variant="outline" size="sm" asChild>
-                      <a href={social.href} target={social.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-                        <social.icon className="size-3.5" />
-                        {social.label}
+      <div className="bg-canvas lg:grid lg:grid-cols-[minmax(260px,27%)_minmax(0,1fr)] lg:items-start">
+        <aside className="border-b border-border bg-card lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-b-0">
+          <div className="flex h-full flex-col gap-6 px-5 py-6 sm:px-6 lg:px-6 lg:py-7">
+            <div className="text-left">
+              <h1 className="text-2xl font-semibold tracking-tight">{site.name}</h1>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{site.bio}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {socials.map((social) => (
+                  <Tooltip key={social.label}>
+                    <TooltipTrigger asChild>
+                      <a
+                        href={social.href}
+                        target={social.href.startsWith("http") ? "_blank" : undefined}
+                        rel="noreferrer"
+                        aria-label={social.label}
+                        className="icon-circle"
+                      >
+                        <social.icon className="size-4" />
                       </a>
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>{social.href.replace("mailto:", "")}</TooltipContent>
-                </Tooltip>
-              ))}
+                    </TooltipTrigger>
+                    <TooltipContent>{social.href.replace("mailto:", "")}</TooltipContent>
+                  </Tooltip>
+                ))}
+                <ThemeToggle />
+              </div>
             </div>
             <div className="hidden min-h-0 flex-1 lg:block">
               <ExperienceNav
@@ -156,7 +146,7 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
           </div>
         </aside>
 
-        <div className="sticky top-0 z-30 border-b border-border bg-background/90 px-5 py-3 backdrop-blur-md sm:px-8 lg:hidden">
+        <div className="sticky top-0 z-30 border-b border-border bg-card/90 px-5 py-3 backdrop-blur-md sm:px-6 lg:hidden">
           <ExperienceNav
             experiences={experiences}
             activeId={activeId}
@@ -165,7 +155,7 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
           />
         </div>
 
-        <main className="min-w-0 px-5 sm:px-8 lg:px-10">
+        <main className="min-w-0 space-y-5 p-5 lg:space-y-6 lg:p-6">
           {projectsByExperience.map(({ experience, projects: items }) => (
             <ExperienceSection key={experience.id} experience={experience} projects={items} />
           ))}
