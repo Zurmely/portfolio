@@ -19,6 +19,21 @@ function readDir(dir: string, ext: string) {
   return fs.readdirSync(dir).filter((file) => file.endsWith(ext));
 }
 
+describe("visual tokens", () => {
+  it("keeps every experience logo as a 1:1 square", () => {
+    const src = fs.readFileSync(path.join(root, "src/components/ExperienceLogo.tsx"), "utf8");
+    expect(src).toContain('aspectRatio: "1 / 1"');
+    expect(src).not.toContain('id === "ufmg"');
+    expect(src).not.toContain("1.72");
+  });
+
+  it("zeros the shadcn/ui radius token", () => {
+    const css = fs.readFileSync(path.join(root, "src/styles/global.css"), "utf8");
+    expect(css).toMatch(/--radius:\s*0px;/);
+    expect(css).toMatch(/--radius-md:\s*0px;/);
+  });
+});
+
 describe("brand assets", () => {
   it("keeps official Inter and UFMG SVG marks", () => {
     const brands = path.join(root, "src/assets/brands");

@@ -13,27 +13,25 @@ export function ExperienceLogo({
   className?: string;
 }) {
   const artwork = artworkExperienceIds.has(id);
-  const wide = id === "ufmg";
-  const glyph = size >= 40 ? "size-5" : size >= 32 ? "size-4" : "size-3.5";
-  const pad = artwork ? Math.max(3, Math.round(size * (wide ? 0.12 : 0.14))) : 0;
-  const width = wide ? Math.round(size * 1.72) : size;
+  const pad = Math.max(3, Math.round(size * 0.14));
 
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md",
+        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-none",
         artwork ? "bg-white shadow-sm ring-1 ring-black/10 dark:ring-white/15" : "text-white shadow-sm",
         className,
       )}
       style={{
-        width,
+        width: size,
         height: size,
+        aspectRatio: "1 / 1",
         padding: pad,
         background: artwork ? "#ffffff" : color,
       }}
       aria-hidden="true"
     >
-      <ExperienceMark id={id} className={artwork ? "h-full w-full" : glyph} />
+      <ExperienceMark id={id} className="h-full w-full object-contain" />
     </span>
   );
 }
