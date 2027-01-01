@@ -38,7 +38,7 @@ export function ExperienceNav({
               }
               className="experience-row experience-row-chip"
             >
-              <ExperienceLogo id={experience.id} color={experience.brandColor} size={22} />
+              <ExperienceLogo id={experience.id} color={experience.brandColor} size={24} />
               <span className="whitespace-nowrap text-sm font-medium">{experience.company}</span>
             </button>
           );

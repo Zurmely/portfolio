@@ -9,4 +9,5 @@ summary: Started a gaming community that grew to 4000+ members and turned it int
 cardSummary: 4,000+ member community & venture
 period: 2021–2024
 brandColor: "#7C3AED"
+brandActiveColor: "#6D28D9"
 ---

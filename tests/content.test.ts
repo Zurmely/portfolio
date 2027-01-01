@@ -19,6 +19,18 @@ function readDir(dir: string, ext: string) {
   return fs.readdirSync(dir).filter((file) => file.endsWith(ext));
 }
 
+describe("brand assets", () => {
+  it("keeps official Inter and UFMG SVG marks", () => {
+    const brands = path.join(root, "src/assets/brands");
+    const inter = fs.readFileSync(path.join(brands, "inter-mark.svg"), "utf8");
+    const ufmg = fs.readFileSync(path.join(brands, "ufmg-logo.svg"), "utf8");
+    expect(inter).toContain("commons.wikimedia.org/wiki/File:Logo_do_banco_Inter_(2023).svg");
+    expect(inter).toContain("#EA7100");
+    expect(ufmg).toContain("commons.wikimedia.org/wiki/File:UFMG.svg");
+    expect(ufmg).toContain("#C80019");
+  });
+});
+
 describe("site.json", () => {
   it("matches the site schema", () => {
     const raw = JSON.parse(fs.readFileSync(path.join(contentDir, "site.json"), "utf8"));
@@ -47,6 +59,13 @@ describe("experiences", () => {
       expect(parsed.period.length).toBeGreaterThan(1);
       expect(parsed.cardSummary.length).toBeGreaterThan(8);
     }
+  });
+
+  it("uses the Inter&Co brand orange and UFMG crimson", () => {
+    const inter = matter(fs.readFileSync(path.join(contentDir, "experiences", "inter.md"), "utf8")).data;
+    const ufmg = matter(fs.readFileSync(path.join(contentDir, "experiences", "ufmg.md"), "utf8")).data;
+    expect(inter.brandColor).toBe("#EA7100");
+    expect(ufmg.brandColor).toBe("#C80019");
   });
 });
 
