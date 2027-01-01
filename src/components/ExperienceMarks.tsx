@@ -5,8 +5,8 @@ import ufmgLogoUrl from "@/assets/brands/ufmg-logo.svg?url";
 import { cn } from "@/lib/utils";
 import type { ExperienceId } from "@/lib/schemas";
 
-/** Official artwork (Wikimedia SVG) vs monochrome Lucide glyphs. */
-export const artworkExperienceIds = new Set<string>(["inter", "ufmg"]);
+/** Official artwork that keeps its native colors on a white tile (UFMG). Inter uses a branded orange tile. */
+export const artworkExperienceIds = new Set<string>(["ufmg"]);
 
 export function ExperienceMark({ id, className }: { id: string; className?: string }) {
   switch (id as ExperienceId) {
