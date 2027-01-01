@@ -14,10 +14,10 @@ export function Callout({
   return (
     <aside
       className={cn(
-        "my-6 rounded-xl border px-4 py-3 text-sm leading-relaxed",
+        "my-6 rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm",
         tone === "awaiting"
-          ? "border-dashed border-border bg-muted/40 text-muted-foreground"
-          : "border-border bg-card text-foreground",
+          ? "bg-muted/50 text-muted-foreground"
+          : "bg-muted/70 text-foreground",
       )}
     >
       {title ? <p className="mb-1 font-medium text-foreground">{title}</p> : null}

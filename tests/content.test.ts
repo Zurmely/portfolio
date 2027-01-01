@@ -27,12 +27,14 @@ describe("visual tokens", () => {
     expect(src).not.toContain("1.72");
   });
 
-  it("uses a generous shadcn/ui radius scale", () => {
+  it("uses a concentric shadcn/ui radius scale", () => {
     const css = fs.readFileSync(path.join(root, "src/styles/global.css"), "utf8");
-    expect(css).toMatch(/--radius:\s*1\.125rem;/);
+    expect(css).toMatch(/--radius:\s*0\.5rem;/);
     expect(css).toMatch(/--radius-lg:\s*var\(--radius\);/);
     expect(css).toMatch(/--radius-xl:\s*calc\(var\(--radius\) \+ 4px\);/);
     expect(css).toMatch(/--radius-2xl:\s*calc\(var\(--radius\) \+ 8px\);/);
+    expect(css).toMatch(/--radius-3xl:\s*calc\(var\(--radius\) \+ 16px\);/);
+    expect(css).not.toMatch(/outline:\s*1\.5px solid/);
   });
 
   it("tiles the Inter mark on Inter orange", () => {
@@ -40,6 +42,7 @@ describe("visual tokens", () => {
     expect(src).toContain("#FF7A00");
     expect(src).toContain("experience-logo-inter");
     expect(src).toContain("rounded-lg");
+    expect(src).not.toContain("ring-1");
   });
 });
 

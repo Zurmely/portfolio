@@ -39,7 +39,7 @@ const Content = project.Content;
   description={project.summary}
   canonicalPath={`/work/${project.slug}/`}
 >
-  <header class="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 bg-background/90 shadow-sm backdrop-blur-md">
     <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-5 sm:px-6">
       <a
         class="inline-flex items-center gap-2 text-sm text-muted-foreground no-underline hover:text-foreground"
@@ -92,8 +92,8 @@ const Content = project.Content;
       ) : null}
     </div>
 
-    <div class="mt-10 overflow-hidden rounded-2xl border border-border">
-      <div class="aspect-[16/8] bg-muted">
+    <div class="mt-10 overflow-hidden rounded-3xl bg-muted p-2 shadow-sm">
+      <div class="aspect-[16/8] overflow-hidden rounded-2xl bg-muted">
         <ProjectPreview preview={project.preview} cover={project.cover} title={project.title} />
       </div>
     </div>
@@ -102,10 +102,10 @@ const Content = project.Content;
       <Content components={{ ProcessStep, Figure, Callout }} />
     </div>
 
-    <nav class="mt-16 grid gap-3 border-t border-border pt-8 sm:grid-cols-2" aria-label="More work">
+    <nav class="mt-16 grid gap-3 pt-8 sm:grid-cols-2" aria-label="More work">
       {prev ? (
         <a
-          class="rounded-xl border border-border p-4 no-underline transition-colors hover:border-foreground/20"
+          class="rounded-2xl bg-muted/70 p-4 no-underline shadow-sm transition-colors hover:bg-muted"
           href={`/work/${prev.slug}/`}
         >
           <p class="flex items-center gap-1 text-xs text-muted-foreground">
@@ -117,7 +117,7 @@ const Content = project.Content;
       ) : <div class="hidden sm:block" />}
       {next ? (
         <a
-          class="rounded-xl border border-border p-4 text-right no-underline transition-colors hover:border-foreground/20"
+          class="rounded-2xl bg-muted/70 p-4 text-right no-underline shadow-sm transition-colors hover:bg-muted"
           href={`/work/${next.slug}/`}
         >
           <p class="flex items-center justify-end gap-1 text-xs text-muted-foreground">
