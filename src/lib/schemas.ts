@@ -41,6 +41,10 @@ export const experienceSchema = z.object({
   current: z.boolean().default(false),
   order: z.number().int(),
   summary: z.string().min(1),
+  cardSummary: z.string().min(1),
+  brandColor: z
+    .string()
+    .regex(/^#[0-9A-Fa-f]{6}$/, "Use a 6-digit hex color such as #FF7A00"),
 });
 
 export const projectSchema = z.object({

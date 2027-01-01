@@ -94,6 +94,87 @@
     outline-offset: 3px;
   }
 
+  .experience-box {
+    --brand: var(--foreground);
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      color 200ms ease;
+  }
+
+  .experience-box-card {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 2rem 1fr;
+    align-items: start;
+    gap: 0.65rem;
+    border-radius: calc(var(--radius) - 2px);
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+  }
+
+  .experience-box-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: calc(var(--radius) - 2px);
+    padding: 0.35rem 0.6rem 0.35rem 0.35rem;
+  }
+
+  .experience-box-mark {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.45rem;
+    background: var(--muted);
+    color: var(--foreground);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .experience-box-chip .experience-box-mark {
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 0.35rem;
+  }
+
+  .experience-box:hover,
+  .experience-box:focus-visible {
+    border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
+    background: color-mix(in srgb, var(--brand) 10%, var(--card));
+  }
+
+  .experience-box[aria-current="true"] {
+    border-color: color-mix(in srgb, var(--brand) 72%, var(--border));
+    background: color-mix(in srgb, var(--brand) 16%, var(--card));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 28%, transparent);
+  }
+
+  .experience-box:hover .experience-box-mark,
+  .experience-box:focus-visible .experience-box-mark,
+  .experience-box[aria-current="true"] .experience-box-mark {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .dark .experience-box:hover,
+  .dark .experience-box:focus-visible {
+    background: color-mix(in srgb, var(--brand) 18%, var(--card));
+  }
+
+  .dark .experience-box[aria-current="true"] {
+    background: color-mix(in srgb, var(--brand) 24%, var(--card));
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

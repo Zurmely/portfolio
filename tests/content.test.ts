@@ -41,8 +41,10 @@ describe("experiences", () => {
     for (const file of files) {
       const raw = fs.readFileSync(path.join(contentDir, "experiences", file), "utf8");
       const { data } = matter(raw);
-      experienceSchema.parse(data);
+      const parsed = experienceSchema.parse(data);
       expect(experienceIds).toContain(path.basename(file, ".md"));
+      expect(parsed.brandColor).toMatch(/^#[0-9A-Fa-f]{6}$/);
+      expect(parsed.cardSummary.length).toBeGreaterThan(8);
     }
   });
 });

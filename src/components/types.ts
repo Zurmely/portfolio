@@ -11,6 +11,8 @@ export type ExperienceView = {
   current: boolean;
   order: number;
   summary: string;
+  cardSummary: string;
+  brandColor: string;
 };
 
 export type ProjectView = {

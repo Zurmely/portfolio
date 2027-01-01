@@ -3,13 +3,13 @@ import { Mail } from "lucide-react";
 
 import { GitHubMark, LinkedInMark } from "@/components/BrandIcons";
 
+import { ExperienceNav } from "@/components/ExperienceNav";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import type { ExperienceView, PortfolioData } from "@/components/types";
+import type { PortfolioData } from "@/components/types";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { cn, prefersReducedMotion } from "@/lib/utils";
+import { prefersReducedMotion } from "@/lib/utils";
 import type { ExperienceId } from "@/lib/schemas";
 
 function setHash(id: ExperienceId) {
@@ -22,90 +22,6 @@ function setHash(id: ExperienceId) {
 function readHash(ids: ExperienceId[]): ExperienceId | null {
   const value = window.location.hash.replace("#", "") as ExperienceId;
   return ids.includes(value) ? value : null;
-}
-
-function ExperienceNav({
-  experiences,
-  activeId,
-  onSelect,
-  orientation,
-}: {
-  experiences: ExperienceView[];
-  activeId: ExperienceId;
-  onSelect: (id: ExperienceId) => void;
-  orientation: "vertical" | "horizontal";
-}) {
-  if (orientation === "horizontal") {
-    return (
-      <nav
-        className="flex gap-1 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        aria-label="Experiences"
-      >
-        {experiences.map((experience) => {
-          const active = experience.id === activeId;
-          return (
-            <button
-              key={experience.id}
-              type="button"
-              onClick={() => onSelect(experience.id)}
-              aria-current={active ? "true" : undefined}
-              className={cn(
-                "shrink-0 rounded-md border px-3 py-1.5 text-sm transition-colors",
-                active
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border bg-background text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {experience.company}
-            </button>
-          );
-        })}
-      </nav>
-    );
-  }
-
-  return (
-    <nav aria-label="Experiences" className="relative">
-      <ol className="relative space-y-1">
-        {experiences.map((experience, index) => {
-          const active = experience.id === activeId;
-          return (
-            <li key={experience.id} className="relative">
-              {index < experiences.length - 1 ? (
-                <span
-                  className="absolute top-5 left-[7px] h-[calc(100%-4px)] w-px bg-border"
-                  aria-hidden="true"
-                />
-              ) : null}
-              <button
-                type="button"
-                onClick={() => onSelect(experience.id)}
-                aria-current={active ? "true" : undefined}
-                className={cn(
-                  "flex w-full items-start gap-3 rounded-md px-0 py-2 text-left transition-colors",
-                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                <span
-                  className={cn(
-                    "mt-1.5 size-2 shrink-0 rounded-full border",
-                    active ? "border-foreground bg-foreground" : "border-muted-foreground/50 bg-background",
-                  )}
-                  aria-hidden="true"
-                />
-                <span className="min-w-0">
-                  <span className="block text-sm font-medium">{experience.company}</span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">
-                    {experience.role} · {experience.dates}
-                  </span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
 }
 
 export default function PortfolioApp({ site, experiences, projects }: PortfolioData) {
@@ -201,14 +117,14 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
       </a>
       <div className="lg:grid lg:grid-cols-[minmax(280px,28%)_1fr] lg:items-start">
         <aside className="border-b border-border lg:sticky lg:top-0 lg:h-dvh lg:max-w-[380px] lg:overflow-y-auto lg:border-r lg:border-b-0">
-          <div className="flex h-full flex-col gap-8 px-5 py-6 sm:px-8 lg:px-7 lg:py-8">
+          <div className="flex h-full flex-col gap-5 px-5 py-5 sm:px-6 lg:px-6 lg:py-6">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
+                <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
                   {site.role}
                 </p>
-                <h1 className="mt-2 text-3xl font-medium tracking-tight">{site.name}</h1>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                <h1 className="mt-1.5 text-2xl font-medium tracking-tight">{site.name}</h1>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
                   {site.bio}
                 </p>
               </div>
@@ -229,8 +145,7 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
                 </Tooltip>
               ))}
             </div>
-            <div className="hidden lg:block">
-              <Separator className="mb-5" />
+            <div className="hidden min-h-0 flex-1 lg:block">
               <ExperienceNav
                 experiences={experiences}
                 activeId={activeId}
