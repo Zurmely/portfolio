@@ -27,7 +27,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run check
+      - run: npm test
       - run: npm run build
+      - run: npm run test:dist
+        env:
+          DIST_REQUIRED: "1"
       - name: Include CNAME for custom domain
         run: cp CNAME dist/CNAME
       - uses: actions/upload-pages-artifact@v3

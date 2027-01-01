@@ -1,9 +1,11 @@
 .DS_Store
 node_modules
 dist
-dist-ssr
-*.local
+.astro
 .vite
+*.local
 npm-debug.log*
 logs
 *.tsbuildinfo
+playwright-report
+test-results

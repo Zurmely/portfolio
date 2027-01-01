@@ -1,0 +1,13 @@
+---
+import PortfolioApp from "@/components/PortfolioApp";
+import { getExperiences, getProjects, getSite } from "@/lib/content";
+import Base from "@/layouts/Base.astro";
+
+const site = await getSite();
+const experiences = await getExperiences();
+const projects = await getProjects();
+---
+
+<Base title={site.title} description={site.description} canonicalPath="/">
+  <PortfolioApp client:load site={site} experiences={experiences} projects={projects} />
+</Base>
