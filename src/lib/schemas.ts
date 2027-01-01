@@ -45,7 +45,7 @@ export const experienceSchema = z.object({
   period: z.string().min(1),
   brandColor: z
     .string()
-    .regex(/^#[0-9A-Fa-f]{6}$/, "Use a 6-digit hex color such as #FF7A00"),
+    .regex(/^#[0-9A-Fa-f]{6}$/, "Use a 6-digit hex color such as #EA7100"),
   brandActiveColor: z
     .string()
     .regex(/^#[0-9A-Fa-f]{6}$/)

@@ -27,7 +27,7 @@ Edit `src/content/site.json` for name, bio, GitHub, LinkedIn, and email.
 ### New experience
 
 1. Add `src/content/experiences/<id>.md` (ids in use: `inter`, `freelance`, `ufmg`, `gaming`). The filename is the id used in hashes and project `experience` fields.
-2. Frontmatter: `company`, `role`, `roleProgression`, `dates`, `period` (compact year on the rail), `current`, `order`, `summary`, `cardSummary`, `brandColor` (logo fill), optional `brandActiveColor` (solid active pill; defaults to `brandColor`), optional `companyHref` / `note`. Built-in logo marks exist for `inter`, `freelance`, `ufmg`, and `gaming`; any other id uses a letter monogram.
+2. Frontmatter: `company`, `role`, `roleProgression`, `dates`, `period` (compact year on the rail), `current`, `order`, `summary`, `cardSummary`, `brandColor` (accent + glyph fill), optional `brandActiveColor` (solid active rail; defaults to `brandColor`), optional `companyHref` / `note`. Built-in marks: Inter and UFMG use official Wikimedia SVGs (`src/assets/brands/`); Freelance (`Code2`) and Gaming (`Gamepad2`) use Lucide. Any other id uses a letter monogram. Brand-tinted surfaces live in `src/styles/global.css`.
 3. Add the id to `experienceIds` in `src/lib/schemas.ts`.
 4. Drop at least one project that sets `experience: <id>`.
 
@@ -54,10 +54,10 @@ The route `/work/<slug>/` is generated from the filename. The homepage card appe
 
 ## Layout
 
-- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; full-color company icons; hairline rows that become a solid brand rectangle (`rounded-md`) when active. Right column is a soft canvas of elevated `rounded-lg` experience containers with a bento project grid.
+- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; company marks (official Inter / UFMG SVGs on white tiles; Lucide glyphs on brand tiles); hairline rows that become a solid brand rectangle (`rounded-md`) when active. Right column is a soft canvas of brand-tinted `rounded-lg` experience containers with a bento project grid.
 - Smaller screens: left-aligned profile, `rounded-md` social icon buttons, sticky `rounded-md` chips, same containers.
 - Project pages have no sidebar — back link returns to `/#<experience>`.
 
 ## Deploy
 
-Push to `master` / `main`. `.github/workflows/deploy.yml` builds `dist/`, copies `CNAME` (`zurmely.com`), and publishes with GitHub Pages.
+Push to `master` / `main`. `.github/workflows/deploy.yml` builds `dist/`, copies `CNAME` (`zurme.ly`), and publishes with GitHub Pages.

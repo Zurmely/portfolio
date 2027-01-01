@@ -9,4 +9,5 @@ summary: Designed and developed websites, mobile apps, and digital products for 
 cardSummary: Sites, apps & frontend builds
 period: 2021–2024
 brandColor: "#2563EB"
+brandActiveColor: "#1D4ED8"
 ---
