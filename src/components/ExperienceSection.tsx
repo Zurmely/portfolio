@@ -61,7 +61,7 @@ export function ExperienceSection({
       className="scroll-mt-20 lg:scroll-mt-6"
       aria-labelledby={`${experience.id}-title`}
     >
-      <div className="rounded-3xl border border-border/60 bg-card p-6 lg:p-7">
+      <div className="rounded-lg border border-border/60 bg-card p-6 lg:p-7">
         <header className="mb-5 flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             <ExperienceLogo id={experience.id} color={experience.brandColor} size={44} />
@@ -79,7 +79,7 @@ export function ExperienceSection({
               href={experience.companyHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground no-underline transition-colors hover:text-foreground"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground no-underline transition-colors hover:text-foreground"
             >
               {host}
               <ArrowUpRight className="size-3.5" />

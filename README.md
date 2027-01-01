@@ -54,8 +54,8 @@ The route `/work/<slug>/` is generated from the filename. The homepage card appe
 
 ## Layout
 
-- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; full-color company icons; hairline rows that become a solid brand pill when active. Right column is a soft canvas of elevated `rounded-3xl` experience containers with a bento project grid.
-- Smaller screens: left-aligned profile, circular social icons, sticky chips, same containers.
+- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; full-color company icons; hairline rows that become a solid brand rectangle (`rounded-md`) when active. Right column is a soft canvas of elevated `rounded-lg` experience containers with a bento project grid.
+- Smaller screens: left-aligned profile, `rounded-md` social icon buttons, sticky `rounded-md` chips, same containers.
 - Project pages have no sidebar — back link returns to `/#<experience>`.
 
 ## Deploy
