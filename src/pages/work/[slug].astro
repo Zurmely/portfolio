@@ -92,7 +92,7 @@ const Content = project.Content;
       ) : null}
     </div>
 
-    <div class="mt-10 overflow-hidden rounded-lg border border-border">
+    <div class="mt-10 overflow-hidden rounded-none border border-border">
       <div class="aspect-[16/8] bg-muted">
         <ProjectPreview preview={project.preview} cover={project.cover} title={project.title} />
       </div>
@@ -105,7 +105,7 @@ const Content = project.Content;
     <nav class="mt-16 grid gap-3 border-t border-border pt-8 sm:grid-cols-2" aria-label="More work">
       {prev ? (
         <a
-          class="rounded-lg border border-border p-4 no-underline transition-colors hover:border-foreground/20"
+          class="rounded-none border border-border p-4 no-underline transition-colors hover:border-foreground/20"
           href={`/work/${prev.slug}/`}
         >
           <p class="flex items-center gap-1 text-xs text-muted-foreground">
@@ -117,7 +117,7 @@ const Content = project.Content;
       ) : <div class="hidden sm:block" />}
       {next ? (
         <a
-          class="rounded-lg border border-border p-4 text-right no-underline transition-colors hover:border-foreground/20"
+          class="rounded-none border border-border p-4 text-right no-underline transition-colors hover:border-foreground/20"
           href={`/work/${next.slug}/`}
         >
           <p class="flex items-center justify-end gap-1 text-xs text-muted-foreground">

@@ -21,11 +21,11 @@ export function ProjectCard({
       <a
         href={`/work/${project.slug}/`}
         className={cn(
-          "project-card group flex items-center gap-4 rounded-lg border p-3 no-underline transition-colors",
+          "project-card group flex items-center gap-4 rounded-none border p-3 no-underline transition-colors",
           className,
         )}
       >
-        <div className="project-thumb h-16 w-[5.5rem] shrink-0 overflow-hidden rounded-md">
+        <div className="project-thumb h-16 w-[5.5rem] shrink-0 overflow-hidden rounded-none">
           <ProjectPreview preview={project.preview} cover={project.cover} title={project.title} />
         </div>
         <span className="min-w-0 flex-1">
@@ -45,11 +45,11 @@ export function ProjectCard({
     <a
       href={`/work/${project.slug}/`}
       className={cn(
-        "project-card group flex h-full flex-col overflow-hidden rounded-lg border p-3 no-underline transition-colors",
+        "project-card group flex h-full flex-col overflow-hidden rounded-none border p-3 no-underline transition-colors",
         className,
       )}
     >
-      <div className="project-thumb aspect-[16/10] overflow-hidden rounded-md">
+      <div className="project-thumb aspect-[16/10] overflow-hidden rounded-none">
         <ProjectPreview preview={project.preview} cover={project.cover} title={project.title} />
       </div>
       <div className="flex flex-1 flex-col gap-1.5 px-1 pt-3 pb-1">
