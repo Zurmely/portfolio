@@ -21,11 +21,11 @@ export function ProjectCard({
       <a
         href={`/work/${project.slug}/`}
         className={cn(
-          "group flex items-center gap-4 rounded-2xl border border-border/50 bg-muted/45 p-3 no-underline transition-colors hover:bg-muted/75",
+          "group flex items-center gap-4 rounded-lg border border-border/50 bg-muted/45 p-3 no-underline transition-colors hover:bg-muted/75",
           className,
         )}
       >
-        <div className="h-16 w-[5.5rem] shrink-0 overflow-hidden rounded-xl bg-muted">
+        <div className="h-16 w-[5.5rem] shrink-0 overflow-hidden rounded-md bg-muted">
           <ProjectPreview preview={project.preview} cover={project.cover} title={project.title} />
         </div>
         <span className="min-w-0 flex-1">
@@ -45,17 +45,17 @@ export function ProjectCard({
     <a
       href={`/work/${project.slug}/`}
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-2xl border border-border/50 bg-muted/45 p-3 no-underline transition-colors hover:bg-muted/75",
+        "group flex h-full flex-col overflow-hidden rounded-lg border border-border/50 bg-muted/45 p-3 no-underline transition-colors hover:bg-muted/75",
         className,
       )}
     >
-      <div className="aspect-[16/10] overflow-hidden rounded-xl bg-muted">
+      <div className="aspect-[16/10] overflow-hidden rounded-md bg-muted">
         <ProjectPreview preview={project.preview} cover={project.cover} title={project.title} />
       </div>
       <div className="flex flex-1 flex-col gap-1.5 px-1 pt-3 pb-1">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-[15px] font-semibold tracking-tight text-foreground">{project.title}</h3>
-          <Badge variant="secondary" className="rounded-full">
+          <Badge variant="secondary">
             {tag}
           </Badge>
         </div>
