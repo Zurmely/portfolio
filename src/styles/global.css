@@ -30,37 +30,33 @@
   /* Experience brand palettes — light */
   --brand-inter: #ea7100;
   --brand-inter-surface: color-mix(in srgb, #ea7100 16%, white);
-  --brand-inter-card: color-mix(in srgb, #ea7100 6%, white);
-  --brand-inter-card-hover: color-mix(in srgb, #ea7100 11%, white);
-  --brand-inter-border: color-mix(in srgb, #ea7100 28%, #e7e2dc);
-  --brand-inter-badge: color-mix(in srgb, #ea7100 18%, white);
+  --brand-inter-card: color-mix(in srgb, #ea7100 8%, white);
+  --brand-inter-card-hover: color-mix(in srgb, #ea7100 13%, white);
+  --brand-inter-badge: color-mix(in srgb, #ea7100 24%, white);
   --brand-inter-badge-fg: #8a3f00;
   --brand-inter-preview: color-mix(in srgb, #ea7100 13%, #f6f1eb);
 
   --brand-freelance: #2563eb;
   --brand-freelance-surface: color-mix(in srgb, #2563eb 14%, white);
-  --brand-freelance-card: color-mix(in srgb, #2563eb 5%, white);
-  --brand-freelance-card-hover: color-mix(in srgb, #2563eb 10%, white);
-  --brand-freelance-border: color-mix(in srgb, #2563eb 26%, #e2e6ef);
-  --brand-freelance-badge: color-mix(in srgb, #2563eb 16%, white);
+  --brand-freelance-card: color-mix(in srgb, #2563eb 7%, white);
+  --brand-freelance-card-hover: color-mix(in srgb, #2563eb 12%, white);
+  --brand-freelance-badge: color-mix(in srgb, #2563eb 22%, white);
   --brand-freelance-badge-fg: #1e40af;
   --brand-freelance-preview: color-mix(in srgb, #2563eb 12%, #eef2f8);
 
   --brand-ufmg: #c80019;
   --brand-ufmg-surface: color-mix(in srgb, #c80019 14%, white);
-  --brand-ufmg-card: color-mix(in srgb, #c80019 5%, white);
-  --brand-ufmg-card-hover: color-mix(in srgb, #c80019 10%, white);
-  --brand-ufmg-border: color-mix(in srgb, #c80019 26%, #ebe2e2);
-  --brand-ufmg-badge: color-mix(in srgb, #c80019 16%, white);
+  --brand-ufmg-card: color-mix(in srgb, #c80019 7%, white);
+  --brand-ufmg-card-hover: color-mix(in srgb, #c80019 12%, white);
+  --brand-ufmg-badge: color-mix(in srgb, #c80019 22%, white);
   --brand-ufmg-badge-fg: #9f1239;
   --brand-ufmg-preview: color-mix(in srgb, #c80019 12%, #f6eeef);
 
   --brand-gaming: #7c3aed;
   --brand-gaming-surface: color-mix(in srgb, #7c3aed 14%, white);
-  --brand-gaming-card: color-mix(in srgb, #7c3aed 5%, white);
-  --brand-gaming-card-hover: color-mix(in srgb, #7c3aed 10%, white);
-  --brand-gaming-border: color-mix(in srgb, #7c3aed 26%, #e6e2ef);
-  --brand-gaming-badge: color-mix(in srgb, #7c3aed 16%, white);
+  --brand-gaming-card: color-mix(in srgb, #7c3aed 7%, white);
+  --brand-gaming-card-hover: color-mix(in srgb, #7c3aed 12%, white);
+  --brand-gaming-badge: color-mix(in srgb, #7c3aed 22%, white);
   --brand-gaming-badge-fg: #5b21b6;
   --brand-gaming-preview: color-mix(in srgb, #7c3aed 12%, #f3eef8);
 }
@@ -90,7 +86,6 @@
   --brand-inter-surface: color-mix(in srgb, #ea7100 22%, #14110d);
   --brand-inter-card: color-mix(in srgb, #ea7100 14%, #1b1713);
   --brand-inter-card-hover: color-mix(in srgb, #ea7100 20%, #211c17);
-  --brand-inter-border: color-mix(in srgb, #ea7100 38%, rgb(255 255 255 / 8%));
   --brand-inter-badge: color-mix(in srgb, #ea7100 24%, #1a1510);
   --brand-inter-badge-fg: #fdba74;
   --brand-inter-preview: color-mix(in srgb, #ea7100 8%, #0d0b09);
@@ -98,7 +93,6 @@
   --brand-freelance-surface: color-mix(in srgb, #2563eb 22%, #10141c);
   --brand-freelance-card: color-mix(in srgb, #2563eb 14%, #151922);
   --brand-freelance-card-hover: color-mix(in srgb, #2563eb 20%, #1a2030);
-  --brand-freelance-border: color-mix(in srgb, #2563eb 38%, rgb(255 255 255 / 8%));
   --brand-freelance-badge: color-mix(in srgb, #2563eb 24%, #121722);
   --brand-freelance-badge-fg: #93c5fd;
   --brand-freelance-preview: color-mix(in srgb, #2563eb 8%, #0c0e14);
@@ -106,7 +100,6 @@
   --brand-ufmg-surface: color-mix(in srgb, #c80019 20%, #160e10);
   --brand-ufmg-card: color-mix(in srgb, #c80019 13%, #1c1315);
   --brand-ufmg-card-hover: color-mix(in srgb, #c80019 19%, #241618);
-  --brand-ufmg-border: color-mix(in srgb, #c80019 36%, rgb(255 255 255 / 8%));
   --brand-ufmg-badge: color-mix(in srgb, #c80019 22%, #1a1113);
   --brand-ufmg-badge-fg: #fda4af;
   --brand-ufmg-preview: color-mix(in srgb, #c80019 7%, #0e0b0c);
@@ -114,7 +107,6 @@
   --brand-gaming-surface: color-mix(in srgb, #7c3aed 22%, #141018);
   --brand-gaming-card: color-mix(in srgb, #7c3aed 14%, #1a1522);
   --brand-gaming-card-hover: color-mix(in srgb, #7c3aed 20%, #20182b);
-  --brand-gaming-border: color-mix(in srgb, #7c3aed 38%, rgb(255 255 255 / 8%));
   --brand-gaming-badge: color-mix(in srgb, #7c3aed 24%, #181322);
   --brand-gaming-badge-fg: #d8b4fe;
   --brand-gaming-preview: color-mix(in srgb, #7c3aed 8%, #0e0c12);
@@ -180,10 +172,8 @@
     border: 0;
     background: var(--muted);
     color: var(--foreground);
-    box-shadow: 0 1px 2px rgb(15 15 18 / 0.06);
-    transition:
-      background-color 160ms ease,
-      box-shadow 160ms ease;
+    box-shadow: none;
+    transition: background-color 160ms ease;
   }
 
   .icon-circle:hover,
@@ -257,7 +247,6 @@
     --experience-surface: var(--brand-inter-surface);
     --experience-card: var(--brand-inter-card);
     --experience-card-hover: var(--brand-inter-card-hover);
-    --experience-border: var(--brand-inter-border);
     --experience-badge: var(--brand-inter-badge);
     --experience-badge-fg: var(--brand-inter-badge-fg);
     --experience-preview: var(--brand-inter-preview);
@@ -268,7 +257,6 @@
     --experience-surface: var(--brand-freelance-surface);
     --experience-card: var(--brand-freelance-card);
     --experience-card-hover: var(--brand-freelance-card-hover);
-    --experience-border: var(--brand-freelance-border);
     --experience-badge: var(--brand-freelance-badge);
     --experience-badge-fg: var(--brand-freelance-badge-fg);
     --experience-preview: var(--brand-freelance-preview);
@@ -279,7 +267,6 @@
     --experience-surface: var(--brand-ufmg-surface);
     --experience-card: var(--brand-ufmg-card);
     --experience-card-hover: var(--brand-ufmg-card-hover);
-    --experience-border: var(--brand-ufmg-border);
     --experience-badge: var(--brand-ufmg-badge);
     --experience-badge-fg: var(--brand-ufmg-badge-fg);
     --experience-preview: var(--brand-ufmg-preview);
@@ -290,7 +277,6 @@
     --experience-surface: var(--brand-gaming-surface);
     --experience-card: var(--brand-gaming-card);
     --experience-card-hover: var(--brand-gaming-card-hover);
-    --experience-border: var(--brand-gaming-border);
     --experience-badge: var(--brand-gaming-badge);
     --experience-badge-fg: var(--brand-gaming-badge-fg);
     --experience-preview: var(--brand-gaming-preview);
@@ -298,15 +284,15 @@
 
   .experience-panel {
     background: var(--experience-surface);
-    box-shadow:
-      0 1px 2px color-mix(in srgb, var(--experience-accent) 10%, rgb(15 15 18 / 0.04)),
-      0 10px 28px color-mix(in srgb, var(--experience-accent) 8%, rgb(15 15 18 / 0.04));
+    border: 0;
+    outline: none;
+    box-shadow: none;
   }
 
   .experience-panel .experience-chip {
-    background: var(--experience-card);
-    color: var(--muted-foreground);
-    box-shadow: 0 1px 2px rgb(15 15 18 / 0.05);
+    background: var(--experience-badge);
+    color: var(--experience-badge-fg);
+    box-shadow: none;
   }
 
   .experience-panel .experience-chip:hover,
@@ -316,7 +302,7 @@
 
   .experience-panel .project-card {
     background: var(--experience-card);
-    box-shadow: 0 1px 2px rgb(15 15 18 / 0.05);
+    box-shadow: none;
   }
 
   .experience-panel .project-card:hover {
@@ -324,7 +310,7 @@
   }
 
   .experience-panel .project-thumb {
-    background: var(--experience-preview);
+    background: var(--experience-card);
   }
 
   .experience-panel [data-slot="badge"] {
@@ -349,23 +335,9 @@
 }
 
 .experience-logo {
-  box-shadow: 0 1px 2px rgb(15 15 18 / 0.12);
-}
-
-.experience-row[aria-current="true"] .experience-logo {
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.28);
-}
-
-.dark .experience-logo {
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+  box-shadow: none;
 }
 
 .dark .experience-panel {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.4),
-    0 12px 32px rgb(0 0 0 / 0.28);
-}
-
-.dark .icon-circle {
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  box-shadow: none;
 }

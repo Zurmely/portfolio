@@ -110,7 +110,7 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
         Skip to work
       </a>
       <div className="bg-canvas lg:grid lg:grid-cols-[minmax(260px,27%)_minmax(0,1fr)] lg:items-start">
-        <aside className="bg-card shadow-sm lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:shadow-none">
+        <aside className="bg-card lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
           <div className="flex h-full flex-col gap-6 px-5 py-6 sm:px-6 lg:px-6 lg:py-7">
             <div className="text-left">
               <h1 className="text-2xl font-semibold tracking-tight">{site.name}</h1>
@@ -146,7 +146,7 @@ export default function PortfolioApp({ site, experiences, projects }: PortfolioD
           </div>
         </aside>
 
-        <div className="sticky top-0 z-30 bg-card/90 px-5 py-3 shadow-sm backdrop-blur-md sm:px-6 lg:hidden">
+        <div className="sticky top-0 z-30 bg-card px-5 py-3 sm:px-6 lg:hidden">
           <ExperienceNav
             experiences={experiences}
             activeId={activeId}

@@ -14,7 +14,7 @@ export function Callout({
   return (
     <aside
       className={cn(
-        "my-6 rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm",
+        "my-6 rounded-2xl px-4 py-3 text-sm leading-relaxed",
         tone === "awaiting"
           ? "bg-muted/50 text-muted-foreground"
           : "bg-muted/70 text-foreground",

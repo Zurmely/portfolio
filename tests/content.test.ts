@@ -44,6 +44,32 @@ describe("visual tokens", () => {
     expect(src).toContain("rounded-lg");
     expect(src).not.toContain("ring-1");
   });
+
+  it("keeps chrome surfaces free of strokes and hairline shadows", () => {
+    const skip = new Set(["previews.tsx", "separator.tsx"]);
+    const dirs = [
+      path.join(root, "src/components"),
+      path.join(root, "src/pages"),
+      path.join(root, "src/styles"),
+    ];
+    const files: string[] = [];
+    function walk(dir: string) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(tsx|astro|css)$/.test(entry.name)) files.push(full);
+      }
+    }
+    for (const dir of dirs) walk(dir);
+
+    const stroke = /\b(ring-\d|divide-|shadow-sm|shadow-xs|shadow-\[inset)/;
+    for (const file of files) {
+      if (skip.has(path.basename(file))) continue;
+      const src = fs.readFileSync(file, "utf8");
+      expect(src, file).not.toMatch(stroke);
+      expect(src, file).not.toMatch(/box-shadow:\s*0 \d+px/);
+    }
+  });
 });
 
 describe("brand assets", () => {
