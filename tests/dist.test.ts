@@ -35,6 +35,6 @@ describe.skipIf(!fs.existsSync(dist) && !required)("built output", () => {
       fs.existsSync(path.join(dist, "sitemap-index.xml")) ||
         fs.existsSync(path.join(dist, "sitemap.xml")),
     ).toBe(true);
-    expect(fs.readFileSync(path.join(dist, "CNAME"), "utf8").trim()).toBe("zurmely.com");
+    expect(fs.readFileSync(path.join(dist, "CNAME"), "utf8").trim()).toBe("zurme.ly");
   });
 });

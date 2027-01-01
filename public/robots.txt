@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zurmely.com/sitemap-index.xml
+Sitemap: https://zurme.ly/sitemap-index.xml

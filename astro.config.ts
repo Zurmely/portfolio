@@ -10,7 +10,7 @@ import { defineConfig } from "astro/config";
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  site: "https://zurmely.com",
+  site: "https://zurme.ly",
   output: "static",
   trailingSlash: "always",
   integrations: [react(), mdx(), sitemap()],
