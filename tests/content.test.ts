@@ -27,10 +27,19 @@ describe("visual tokens", () => {
     expect(src).not.toContain("1.72");
   });
 
-  it("zeros the shadcn/ui radius token", () => {
+  it("uses a generous shadcn/ui radius scale", () => {
     const css = fs.readFileSync(path.join(root, "src/styles/global.css"), "utf8");
-    expect(css).toMatch(/--radius:\s*0px;/);
-    expect(css).toMatch(/--radius-md:\s*0px;/);
+    expect(css).toMatch(/--radius:\s*1\.125rem;/);
+    expect(css).toMatch(/--radius-lg:\s*var\(--radius\);/);
+    expect(css).toMatch(/--radius-xl:\s*calc\(var\(--radius\) \+ 4px\);/);
+    expect(css).toMatch(/--radius-2xl:\s*calc\(var\(--radius\) \+ 8px\);/);
+  });
+
+  it("tiles the Inter mark on Inter orange", () => {
+    const src = fs.readFileSync(path.join(root, "src/components/ExperienceLogo.tsx"), "utf8");
+    expect(src).toContain("#FF7A00");
+    expect(src).toContain("experience-logo-inter");
+    expect(src).toContain("rounded-lg");
   });
 });
 
@@ -40,6 +49,8 @@ describe("brand assets", () => {
     const inter = fs.readFileSync(path.join(brands, "inter-mark.svg"), "utf8");
     const ufmg = fs.readFileSync(path.join(brands, "ufmg-logo.svg"), "utf8");
     expect(inter).toContain("commons.wikimedia.org/wiki/File:Logo_do_banco_Inter_(2023).svg");
+    expect(inter).toContain('fill="#FFFFFF"');
+    expect(inter).toContain("viewBox=\"0 23.088 105.29 101.94\"");
     expect(inter).toContain("#EA7100");
     expect(ufmg).toContain("commons.wikimedia.org/wiki/File:UFMG.svg");
     expect(ufmg).toContain("#C80019");

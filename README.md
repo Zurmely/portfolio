@@ -54,8 +54,8 @@ The route `/work/<slug>/` is generated from the filename. The homepage card appe
 
 ## Layout
 
-- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; company marks (official Inter / UFMG SVGs on white 1:1 tiles; Lucide glyphs on brand 1:1 tiles); hairline rows that become a solid brand rectangle (`rounded-none`) when active. Right column is a soft canvas of brand-tinted `rounded-none` experience containers with a bento project grid. The shadcn/ui radius token is `--radius: 0px`.
-- Smaller screens: left-aligned profile, square social icon buttons, sticky square chips, same containers.
+- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; company marks (Inter mark on a `#FF7A00` 1:1 tile with a white SVG; official UFMG SVG on a white 1:1 tile; Lucide glyphs on brand 1:1 tiles); hairline rows that become a solid brand rectangle (`rounded-xl`) when active. Right column is a soft canvas of brand-tinted `rounded-2xl` experience containers with a bento project grid. The shadcn/ui radius token is `--radius: 1.125rem`.
+- Smaller screens: left-aligned profile, rounded social icon buttons, sticky rounded chips, same containers.
 - Project pages have no sidebar — back link returns to `/#<experience>`.
 
 ## Deploy
