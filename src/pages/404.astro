@@ -6,14 +6,16 @@ const site = await getSite();
 ---
 
 <Base title={`Page not found — ${site.name}`} description="The page you are looking for does not exist." canonicalPath="/404/">
-  <main class="mx-auto flex min-h-dvh max-w-lg flex-col justify-center px-6 py-16">
-    <p class="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">404</p>
-    <h1 class="mt-3 text-3xl font-medium tracking-tight">Page not found</h1>
-    <p class="mt-3 text-muted-foreground">
-      That URL is missing, or the project has not been published yet.
-    </p>
-    <a class="mt-8 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground" href="/">
-      Back to portfolio
-    </a>
+  <main class="bg-canvas flex min-h-dvh items-center justify-center px-6 py-16">
+    <div class="w-full max-w-lg rounded-3xl bg-card p-8">
+      <p class="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">404</p>
+      <h1 class="mt-3 text-3xl font-medium tracking-tight">Page not found</h1>
+      <p class="mt-3 text-muted-foreground">
+        That URL is missing, or the project has not been published yet.
+      </p>
+      <a class="mt-8 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground" href="/">
+        Back to portfolio
+      </a>
+    </div>
   </main>
 </Base>

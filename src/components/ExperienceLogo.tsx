@@ -23,12 +23,8 @@ export function ExperienceLogo({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg",
-        isInter
-          ? "experience-logo-inter"
-          : artwork
-            ? "bg-white shadow-sm ring-1 ring-black/10 dark:ring-white/15"
-            : "text-white shadow-sm",
+        "experience-logo inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg",
+        isInter ? "experience-logo-inter" : artwork ? "bg-white" : "text-white",
         className,
       )}
       style={{

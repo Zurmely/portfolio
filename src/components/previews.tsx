@@ -3,7 +3,6 @@ import type { PreviewKey } from "@/lib/schemas";
 function Frame({ children }: { children: React.ReactNode }) {
   return (
     <svg viewBox="0 0 640 320" className="h-full w-full" aria-hidden="true" fill="none">
-      <rect width="640" height="320" className="fill-muted" />
       {children}
     </svg>
   );

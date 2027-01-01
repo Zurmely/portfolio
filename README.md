@@ -54,7 +54,7 @@ The route `/work/<slug>/` is generated from the filename. The homepage card appe
 
 ## Layout
 
-- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; company marks (Inter mark on a `#FF7A00` 1:1 tile with a white SVG; official UFMG SVG on a white 1:1 tile; Lucide glyphs on brand 1:1 tiles); hairline rows that become a solid brand rectangle (`rounded-xl`) when active. Right column is a soft canvas of brand-tinted `rounded-2xl` experience containers with a bento project grid. The shadcn/ui radius token is `--radius: 1.125rem`.
+- Desktop (≥1024px): left-aligned sticky rail (~27%) on a white card surface; company marks (Inter mark on a `#FF7A00` 1:1 tile with a white SVG; official UFMG SVG on a white 1:1 tile; Lucide glyphs on brand 1:1 tiles); tonal nav rows that become a solid brand rectangle (`rounded-2xl`) when active. Right column is a soft canvas of brand-tinted `rounded-3xl` experience containers with a bento project grid. Surfaces separate with background contrast and light shadows rather than strokes. Nested radii are concentric (`inner = outer − padding`): `--radius: 0.5rem` (8px tiles/buttons/previews), `rounded-2xl` (16px cards/nav), `rounded-3xl` (24px panels).
 - Smaller screens: left-aligned profile, rounded social icon buttons, sticky rounded chips, same containers.
 - Project pages have no sidebar — back link returns to `/#<experience>`.
 

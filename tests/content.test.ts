@@ -27,12 +27,14 @@ describe("visual tokens", () => {
     expect(src).not.toContain("1.72");
   });
 
-  it("uses a generous shadcn/ui radius scale", () => {
+  it("uses a concentric shadcn/ui radius scale", () => {
     const css = fs.readFileSync(path.join(root, "src/styles/global.css"), "utf8");
-    expect(css).toMatch(/--radius:\s*1\.125rem;/);
+    expect(css).toMatch(/--radius:\s*0\.5rem;/);
     expect(css).toMatch(/--radius-lg:\s*var\(--radius\);/);
     expect(css).toMatch(/--radius-xl:\s*calc\(var\(--radius\) \+ 4px\);/);
     expect(css).toMatch(/--radius-2xl:\s*calc\(var\(--radius\) \+ 8px\);/);
+    expect(css).toMatch(/--radius-3xl:\s*calc\(var\(--radius\) \+ 16px\);/);
+    expect(css).not.toMatch(/outline:\s*1\.5px solid/);
   });
 
   it("tiles the Inter mark on Inter orange", () => {
@@ -40,6 +42,33 @@ describe("visual tokens", () => {
     expect(src).toContain("#FF7A00");
     expect(src).toContain("experience-logo-inter");
     expect(src).toContain("rounded-lg");
+    expect(src).not.toContain("ring-1");
+  });
+
+  it("keeps chrome surfaces free of strokes and hairline shadows", () => {
+    const skip = new Set(["previews.tsx", "separator.tsx"]);
+    const dirs = [
+      path.join(root, "src/components"),
+      path.join(root, "src/pages"),
+      path.join(root, "src/styles"),
+    ];
+    const files: string[] = [];
+    function walk(dir: string) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(tsx|astro|css)$/.test(entry.name)) files.push(full);
+      }
+    }
+    for (const dir of dirs) walk(dir);
+
+    const stroke = /\b(ring-\d|divide-|shadow-sm|shadow-xs|shadow-\[inset)/;
+    for (const file of files) {
+      if (skip.has(path.basename(file))) continue;
+      const src = fs.readFileSync(file, "utf8");
+      expect(src, file).not.toMatch(stroke);
+      expect(src, file).not.toMatch(/box-shadow:\s*0 \d+px/);
+    }
   });
 });
 

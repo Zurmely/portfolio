@@ -8,10 +8,10 @@ export function Figure({
   children: ReactNode;
 }) {
   return (
-    <figure className="my-8 overflow-hidden rounded-xl border border-border bg-muted/40">
-      <div className="bg-muted/60">{children}</div>
+    <figure className="my-8 overflow-hidden rounded-2xl bg-muted p-2">
+      <div className="overflow-hidden rounded-lg bg-muted">{children}</div>
       {caption ? (
-        <figcaption className="border-t border-border px-4 py-2.5 text-sm text-muted-foreground">
+        <figcaption className="px-3 pt-2.5 pb-1.5 text-sm text-muted-foreground">
           {caption}
         </figcaption>
       ) : null}
